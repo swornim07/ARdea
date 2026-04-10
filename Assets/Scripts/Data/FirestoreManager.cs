@@ -299,10 +299,21 @@ public class FirestoreManager : MonoBehaviour
 
         try
         {
-            QuerySnapshot snapshot = await db.Collection(SAVED_DESIGNS_COLLECTION)
-                .WhereEqualTo("userId", userId)
-                .OrderByDescending("updatedAt")
-                .GetSnapshotAsync();
+            Query query = db.Collection(SAVED_DESIGNS_COLLECTION)
+                .WhereEqualTo("userId", userId);
+
+            QuerySnapshot snapshot;
+            try
+            {
+                snapshot = await query
+                    .OrderByDescending("updatedAt")
+                    .GetSnapshotAsync();
+            }
+            catch (Exception exception) when (exception.Message.Contains("requires an index", StringComparison.OrdinalIgnoreCase))
+            {
+                Debug.LogWarning("SavedDesigns composite index missing. Falling back to client-side sort.");
+                snapshot = await query.GetSnapshotAsync();
+            }
 
             foreach (DocumentSnapshot document in snapshot.Documents)
             {
@@ -311,6 +322,11 @@ public class FirestoreManager : MonoBehaviour
                 design.furnitureItems ??= new List<PlacedFurnitureItem>();
                 designs.Add(design);
             }
+
+            designs = designs
+                .OrderByDescending(design => design.updatedAt?.Seconds ?? 0)
+                .ThenByDescending(design => design.updatedAt?.Nanoseconds ?? 0)
+                .ToList();
         }
         catch (Exception exception)
         {
