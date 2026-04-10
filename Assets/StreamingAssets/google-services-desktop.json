@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "178867240604",
+    "project_id": "ardea---fyp",
+    "storage_bucket": "ardea---fyp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:178867240604:android:23ac52815941e349e37759",
+        "android_client_info": {
+          "package_name": "com.heraldcollege.ardea"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBODvSGTME5342TX7d8_H3voIDiI2r1bC0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
